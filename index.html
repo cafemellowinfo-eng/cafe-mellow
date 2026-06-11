@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Mellow | 豊かな時間をあなたに</title>
+  <meta name="description" content="Café Mellow（カフェメロウ）。こだわりのコーヒーと手作りスイーツでゆったりとした時間をお過ごしください。">
+  <style>
+    :root {
+      --brown: #5C3D2E;
+      --light-brown: #B08968;
+      --cream: #F5EFE6;
+      --white: #FAFAF8;
+      --text: #2D2D2D;
+      --gray: #888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ヘッダー */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(250, 250, 248, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e8e0d5;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span {
+      font-size: 11px;
+      display: block;
+      font-weight: 400;
+      color: var(--light-brown);
+      letter-spacing: 0.15em;
+    }
+
+    nav a {
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 13px;
+      margin-left: 20px;
+    }
+
+    /* ヒーロー */
+    .hero {
+      margin-top: 60px;
+      height: calc(100svh - 60px);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 48px 32px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(20, 10, 5, 0.75) 0%,
+        rgba(20, 10, 5, 0.3) 50%,
+        rgba(20, 10, 5, 0.15) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 9vw, 68px);
+      color: #fff;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 32px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--brown);
+      padding: 14px 36px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: opacity 0.2s;
+    }
+
+    .hero-btn:hover { opacity: 0.85; }
+
+    /* セクション共通 */
+    section {
+      padding: 72px 24px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--light-brown);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 6vw, 36px);
+      color: var(--brown);
+      font-weight: 700;
+      margin-bottom: 32px;
+      line-height: 1.3;
+    }
+
+    /* コンセプト */
+    .concept {
+      background: var(--cream);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .concept-photo {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+    }
+
+    .concept-body {
+      padding: 56px 24px 64px;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .concept-body p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.9;
+    }
+
+    .concept-icons {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .concept-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--light-brown);
+      letter-spacing: 0.1em;
+    }
+
+    .concept-icon .icon {
+      width: 52px;
+      height: 52px;
+      background: #fff;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(92,61,46,0.15);
+    }
+
+    .concept-icon .icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* メニュー */
+    .menu {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .menu-card-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-card-body {
+      padding: 16px;
+    }
+
+    .menu-card h3 {
+      font-size: 14px;
+      color: var(--brown);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .menu-card p {
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .menu-card .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--light-brown);
+    }
+
+    .menu-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 24px;
+    }
+
+    /* Instagram */
+    .instagram {
+      background: linear-gradient(135deg, #f5e6d3 0%, #e8d0bb 100%);
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .instagram h2 { color: var(--brown); }
+
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      max-width: 360px;
+      margin: 0 auto 28px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .insta-cell {
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .insta-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .insta-cell img:hover {
+      transform: scale(1.05);
+    }
+
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brown);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+
+    .insta-btn:hover { opacity: 0.85; }
+
+    /* 店舗情報 */
+    .info {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid #e8e0d5;
+    }
+
+    .info-table th {
+      text-align: left;
+      padding: 16px 0;
+      font-size: 13px;
+      color: var(--light-brown);
+      font-weight: 600;
+      width: 90px;
+      vertical-align: top;
+    }
+
+    .info-table td {
+      padding: 16px 0;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .map-placeholder {
+      background: var(--cream);
+      border-radius: 16px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light-brown);
+      font-size: 14px;
+      border: 2px dashed #d4b896;
+    }
+
+    /* フッター */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    footer .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    footer .copyright {
+      margin-top: 20px;
+      font-size: 11px;
+      opacity: 0.5;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 400px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="logo">
+      Café Mellow
+      <span>CAFE MELLOW</span>
+    </div>
+    <nav>
+      <a href="#menu">メニュー</a>
+      <a href="#info">店舗情報</a>
+    </nav>
+  </header>
+
+  <!-- ヒーロー -->
+  <section class="hero">
+    <img
+      class="hero-bg"
+      src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&h=900&fit=crop&auto=format&q=85"
+      alt="カフェの雰囲気"
+      loading="eager"
+    >
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">☕ OPEN 10:00 — 19:00</div>
+      <h1>ゆったりとした<br>一杯を。</h1>
+      <p>こだわりのコーヒーと<br>手作りスイーツをどうぞ</p>
+      <a href="#menu" class="hero-btn">メニューを見る</a>
+    </div>
+  </section>
+
+  <!-- コンセプト -->
+  <section class="concept">
+    <img
+      class="concept-photo"
+      src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=400&fit=crop&auto=format&q=80"
+      alt="コーヒーのクローズアップ"
+      loading="lazy"
+    >
+    <div class="concept-body">
+      <div class="section-label">About</div>
+      <h2>日常に、<br>小さな幸せを。</h2>
+      <p>
+        Café Mellowは、忙しい毎日の中でほっとできる場所を目指しています。
+        厳選したシングルオリジンのコーヒーと、毎朝焼き上げる手作りスイーツで、
+        あなただけのゆっくりとした時間をお届けします。
+      </p>
+      <div class="concept-icons">
+        <div class="concept-icon">
+          <div class="icon">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=120&h=120&fit=crop&auto=format&q=70" alt="コーヒー">
+          </div>
+          こだわりコーヒー
+        </div>
+        <div class="concept-icon">
+          <div class="icon">
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=120&h=120&fit=crop&auto=format&q=70" alt="スイーツ">
+          </div>
+          手作りスイーツ
+        </div>
+        <div class="concept-icon">
+          <div class="icon">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=120&h=120&fit=crop&auto=format&q=70" alt="カフェ空間">
+          </div>
+          居心地の良い空間
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- メニュー -->
+  <section id="menu">
+    <div class="menu">
+      <div class="section-label">Menu</div>
+      <h2>おすすめメニュー</h2>
+      <div class="menu-grid">
+
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=300&fit=crop&auto=format&q=80"
+            alt="ブレンドコーヒー" loading="lazy">
+          <div class="menu-card-body">
+            <h3>ブレンドコーヒー</h3>
+            <p>深みのある風味と<br>やさしい甘み</p>
+            <div class="price">¥550</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=400&h=300&fit=crop&auto=format&q=80"
+            alt="カフェラテ" loading="lazy">
+          <div class="menu-card-body">
+            <h3>カフェラテ</h3>
+            <p>なめらかなミルクと<br>エスプレッソの調和</p>
+            <div class="price">¥680</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&h=300&fit=crop&auto=format&q=80"
+            alt="本日のケーキ" loading="lazy">
+          <div class="menu-card-body">
+            <h3>本日のケーキ</h3>
+            <p>毎朝手作り。<br>日替わりで提供</p>
+            <div class="price">¥480</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1484723091739-30anf58f2be8?w=400&h=300&fit=crop&auto=format&q=80"
+            alt="モーニングセット" loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=300&fit=crop&auto=format&q=80'">
+          <div class="menu-card-body">
+            <h3>モーニングセット</h3>
+            <p>トースト＋ドリンク<br>10:00〜12:00限定</p>
+            <div class="price">¥780</div>
+          </div>
+        </div>
+
+      </div>
+      <p class="menu-note">※価格は税込です。メニューは季節により変わります。</p>
+    </div>
+  </section>
+
+  <!-- Instagram -->
+  <section class="instagram">
+    <div class="section-label">Instagram</div>
+    <h2>最新情報はInstagramで</h2>
+    <div class="insta-grid">
+      <div class="insta-cell">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&h=200&fit=crop&auto=format&q=75" alt="" loading="lazy">
+      </div>
+      <div class="insta-cell">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=200&h=200&fit=crop&auto=format&q=75" alt="" loading="lazy">
+      </div>
+      <div class="insta-cell">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=200&h=200&fit=crop&auto=format&q=75" alt="" loading="lazy">
+      </div>
+      <div class="insta-cell">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=200&h=200&fit=crop&auto=format&q=75" alt="" loading="lazy">
+      </div>
+      <div class="insta-cell">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=200&h=200&fit=crop&auto=format&q=75" alt="" loading="lazy">
+      </div>
+      <div class="insta-cell">
+        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=200&h=200&fit=crop&auto=format&q=75" alt="" loading="lazy">
+      </div>
+    </div>
+    <a href="https://www.instagram.com/" target="_blank" class="insta-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @cafemellow をフォロー
+    </a>
+  </section>
+
+  <!-- 店舗情報 -->
+  <section id="info">
+    <div class="info">
+      <div class="section-label">Access</div>
+      <h2>店舗情報</h2>
+      <table class="info-table">
+        <tr>
+          <th>店名</th>
+          <td>Café Mellow（カフェ メロウ）</td>
+        </tr>
+        <tr>
+          <th>住所</th>
+          <td>〒000-0000<br>○○県○○市○○町1-2-3</td>
+        </tr>
+        <tr>
+          <th>営業時間</th>
+          <td>10:00 〜 19:00<br>（モーニング 10:00〜12:00）</td>
+        </tr>
+        <tr>
+          <th>定休日</th>
+          <td>毎週火曜日</td>
+        </tr>
+        <tr>
+          <th>TEL</th>
+          <td>000-0000-0000</td>
+        </tr>
+        <tr>
+          <th>Instagram</th>
+          <td>@cafemellow</td>
+        </tr>
+      </table>
+      <div class="map-placeholder">
+        📍 Google マップを埋め込み予定
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-logo">Café Mellow</div>
+    <p>〒000-0000 ○○県○○市○○町1-2-3</p>
+    <p>TEL: 000-0000-0000｜10:00〜19:00（火曜定休）</p>
+    <div class="copyright">© 2026 Café Mellow. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
